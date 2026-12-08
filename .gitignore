@@ -1,0 +1,28 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Ignora o CONTEÚDO das pastas de dados, mas mantém as pastas (via .gitkeep)
+dados/*/*
+!dados/*/.gitkeep
+
+# Bancos e arquivos analíticos gerados pelo pipeline
+*.db
+*.sqlite
+*.parquet
+
+# Logs de execução
+logs/
+*.log
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor e sistema operacional
+.vscode/
+Thumbs.db
+Desktop.ini
