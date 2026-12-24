@@ -17,6 +17,21 @@ CREATE TABLE IF NOT EXISTS gastos (
 )
 """
 
+CRIAR_CATEGORIAS = """
+CREATE TABLE IF NOT EXISTS categorias (
+    descricao_limpa TEXT PRIMARY KEY,
+    categoria       TEXT NOT NULL
+)
+"""
+
+BUSCAR_SEM_CATEGORIA = """
+SELECT DISTINCT g.descricao_limpa
+FROM gastos g
+LEFT JOIN categorias c ON c.descricao_limpa = g.descricao_limpa
+WHERE c.descricao_limpa IS NULL
+ORDER BY g.descricao_limpa
+"""
+
 SALVAR_GASTO = """
 INSERT INTO gastos VALUES (?, ?, ?, ?, ?, ?, ?)
 ON CONFLICT (id_lancamento) DO UPDATE SET
@@ -33,6 +48,7 @@ def conectar(caminho=ARQUIVO_BANCO):
     """Abre o banco e cria a tabela, se ainda não existir."""
     conexao = sqlite3.connect(caminho)
     conexao.execute(CRIAR_TABELA)
+    conexao.execute(CRIAR_CATEGORIAS)
     return conexao
 
 
@@ -67,3 +83,16 @@ def salvar_gastos(conexao, lote):
     return resultado
 
 
+def buscar_sem_categoria(conexao):
+    """Lista as descrições que a IA ainda não classificou."""
+    linhas = conexao.execute(BUSCAR_SEM_CATEGORIA).fetchall()
+    return [linha[0] for linha in linhas]
+
+
+def salvar_categorias(conexao, categorias):
+    """Guarda no cache as respostas {descricao: categoria}."""
+    with conexao:
+        conexao.executemany(
+            "INSERT OR REPLACE INTO categorias VALUES (?, ?)",
+            categorias.items(),
+        )
