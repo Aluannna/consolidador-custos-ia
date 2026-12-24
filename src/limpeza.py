@@ -1,7 +1,6 @@
 import unicodedata
 from datetime import datetime
 from pathlib import Path
-
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -16,6 +15,9 @@ def ler_csv(caminho):
     faltando = [coluna for coluna in COLUNAS if coluna not in tabela.columns]
     if faltando:
         raise ValueError(f"{caminho.name}: faltam as colunas {faltando}")
+
+    if tabela[COLUNAS].isna().any().any():
+        raise ValueError(f"{caminho.name}: há células vazias")
 
     tabela["arquivo"] = caminho.name
     return tabela
@@ -52,12 +54,3 @@ def limpar(tabela):
     return limpa
 
 
-if __name__ == "__main__":
-    arquivos = sorted(PASTA_ENTRADA.glob("*.csv"))
-    tabelas = [limpar(ler_csv(arquivo)) for arquivo in arquivos]
-    lote = pd.concat(tabelas, ignore_index=True)
-
-    print(lote[["data", "valor", "descricao_limpa"]].head())
-    print(lote[["data", "valor"]].dtypes)
-    print("Descrições antes:", lote["descricao"].nunique())
-    print("Descrições depois:", lote["descricao_limpa"].nunique())

@@ -1,9 +1,6 @@
 import sqlite3
 from pathlib import Path
 
-import pandas as pd
-
-from limpeza import PASTA_ENTRADA, ler_csv, limpar
 
 RAIZ = Path(__file__).resolve().parent.parent
 ARQUIVO_BANCO = RAIZ / "dados" / "custos.db"
@@ -70,12 +67,3 @@ def salvar_gastos(conexao, lote):
     return resultado
 
 
-if __name__ == "__main__":
-    arquivos = sorted(PASTA_ENTRADA.glob("*.csv"))
-    lote = pd.concat([limpar(ler_csv(arquivo)) for arquivo in arquivos])
-
-    conexao = conectar()
-    print(salvar_gastos(conexao, lote))
-    total = conexao.execute("SELECT COUNT(*) FROM gastos").fetchone()[0]
-    print("Linhas na base:", total)
-    conexao.close()
