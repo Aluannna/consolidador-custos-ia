@@ -6,6 +6,7 @@ from contextlib import closing
 from banco import conectar
 from classificar import classificar_novas
 from consolidar import configurar_log, consolidar
+from exportar import exportar
 from resumir import gerar_resumo
 
 
@@ -19,6 +20,7 @@ def executar():
             return {"status": "sem_novidade", "arquivos": arquivos, "resumo": ""}
 
         resumo = gerar_resumo(conexao)
+        exportar(conexao, resumo)
         return {"status": "atualizado", "arquivos": arquivos, "resumo": resumo}
 
 
