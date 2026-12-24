@@ -3,7 +3,7 @@ import logging
 from datetime import datetime
 from pathlib import Path
 
-from banco import conectar, salvar_gastos
+from banco import salvar_gastos
 from limpeza import PASTA_ENTRADA, ler_csv, limpar
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -23,6 +23,8 @@ def configurar_log():
             logging.StreamHandler(),
         ],
     )
+    logging.getLogger("httpx2").setLevel(logging.WARNING)
+    logging.getLogger("google_genai.models").setLevel(logging.WARNING)
 
 
 def mover(caminho, pasta):
@@ -36,6 +38,7 @@ def mover(caminho, pasta):
 
 def consolidar(conexao):
     """Processa cada CSV novo. Arquivo quebrado não para os outros."""
+    contagem = {"lidos": 0, "com_erro": 0}
     arquivos = sorted(PASTA_ENTRADA.glob("*.csv"))
     if not arquivos:
         logging.info("Nenhum arquivo novo")
@@ -46,15 +49,13 @@ def consolidar(conexao):
         except (ValueError, csv.Error) as erro:
             logging.error("%s foi para a pasta erro: %s", caminho.name, erro)
             mover(caminho, PASTA_ERRO)
+            contagem["com_erro"] += 1
             continue
 
         resultado = salvar_gastos(conexao, tabela)
         mover(caminho, PASTA_PROCESSADOS)
+        contagem["lidos"] += 1
         logging.info("%s: %s", caminho.name, resultado)
 
+    return contagem
 
-if __name__ == "__main__":
-    configurar_log()
-    conexao = conectar()
-    consolidar(conexao)
-    conexao.close()

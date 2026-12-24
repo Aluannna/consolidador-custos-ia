@@ -131,12 +131,13 @@ def classificar_novas(conexao):
     novas = buscar_sem_categoria(conexao)
     logging.info("Descrições novas para a IA: %s", len(novas))
     if not novas:
-        return
+        return 0
 
     respostas = classificar(novas)
     prontas = {d: c for d, c in respostas.items() if c != PENDENTE}
     salvar_categorias(conexao, prontas)
     logging.info("Classificadas: %s, pendentes: %s", len(prontas), len(novas) - len(prontas))
+    return len(prontas)
 
 
 if __name__ == "__main__":
