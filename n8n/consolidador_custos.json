@@ -1,0 +1,309 @@
+{
+  "name": "Consolidador de custos",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3ddfd9ea-7a45-4c4b-bf00-49a0451352ac",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "command": "C:\\PROJETOS\\consolidador-custos-ia\\.venv\\Scripts\\python.exe -X utf8 C:\\PROJETOS\\consolidador-custos-ia\\src\\pipeline.py"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "bac1cd39-19c1-43fa-bd02-d6e3cb18ca95",
+      "name": "Rodar pipeline",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json.stdout }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        416,
+        -192
+      ],
+      "id": "2b4ba7a9-fe1b-48a8-8fed-b7babea5a07e",
+      "name": "Ler resultado"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a926a26a-b089-4eb5-847c-bd064d239a6b",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "atualizado",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        640,
+        -256
+      ],
+      "id": "b3f4ce3d-c3f0-422e-a191-4995aa9e9858",
+      "name": "Chegou gasto novo?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d8559352-6657-46f1-ad31-33378c65f15b",
+              "leftValue": "={{ $json.arquivos.com_erro }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        640,
+        -64
+      ],
+      "id": "9ee7f75d-5e5b-42b6-96f5-840ff337f127",
+      "name": "Arquivo quebrado?"
+    },
+    {
+      "parameters": {
+        "sendTo": "seu-email@exemplo.com",
+        "subject": "Resumo de gastos",
+        "emailType": "text",
+        "message": "={{ $json.resumo }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        864,
+        -272
+      ],
+      "id": "d095f503-c1c9-4bff-8d59-fca01261d4b8",
+      "name": "Enviar resumo",
+      "webhookId": "45ddfb64-013f-4d38-9ac3-e47aa20aa44f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "33RqiB5UPBUjy1KB",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "seu-email@exemplo.com",
+        "subject": "Atenção: arquivo de gastos com problema",
+        "emailType": "text",
+        "message": "={{ $json.arquivos.com_erro }} arquivo(s) não puderam ser lidos e foram para a pasta dados/erro. O motivo está em logs/pipeline.log.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -80
+      ],
+      "id": "7023f393-ef96-4ece-b00e-fc963bb3cd44",
+      "name": "Avisar arquivo quebrado",
+      "webhookId": "45ddfb64-013f-4d38-9ac3-e47aa20aa44f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "33RqiB5UPBUjy1KB",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "seu-email@exemplo.com",
+        "subject": "ERRO: o consolidador de custos não rodou",
+        "emailType": "text",
+        "message": "=O processo falhou. Detalhes: {{ $json.error }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        32
+      ],
+      "id": "cd642f01-5aa3-47e2-98f7-982f08528d36",
+      "name": "Avisar falha",
+      "webhookId": "45ddfb64-013f-4d38-9ac3-e47aa20aa44f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "33RqiB5UPBUjy1KB",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7,
+              "triggerAtMinute": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        192
+      ],
+      "id": "9e78ca39-3e20-45ae-af73-0d063f37f85b",
+      "name": "Todo dia às 7h"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Rodar pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rodar pipeline": {
+      "main": [
+        [
+          {
+            "node": "Ler resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler resultado": {
+      "main": [
+        [
+          {
+            "node": "Chegou gasto novo?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Arquivo quebrado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chegou gasto novo?": {
+      "main": [
+        [
+          {
+            "node": "Enviar resumo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Arquivo quebrado?": {
+      "main": [
+        [
+          {
+            "node": "Avisar arquivo quebrado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Todo dia às 7h": {
+      "main": [
+        [
+          {
+            "node": "Rodar pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1,
+    "availableInMCP": false
+  },
+  "versionId": "db8d27d0-f3a7-4dc5-b2ca-3742905ec764",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "08dd96b8f0a44c6cff63d477c6e9a02fa4ee1e8b270442b132eb88f2587a8faa"
+  },
+  "nodeGroups": [],
+  "id": "Cr9Ma1Vzd7mVJMO2",
+  "tags": []
+}
