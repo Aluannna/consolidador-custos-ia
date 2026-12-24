@@ -6,6 +6,7 @@
 # Ignora o CONTEÚDO das pastas de dados, mas mantém as pastas (via .gitkeep)
 dados/*/*
 !dados/*/.gitkeep
+dados/gabarito.csv
 
 # Bancos e arquivos analíticos gerados pelo pipeline
 *.db
