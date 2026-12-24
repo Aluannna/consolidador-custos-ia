@@ -1,0 +1,482 @@
+{
+  "name": "Consolidador Roxo Escuro",
+  "dataColors": [
+    "#A47BF7",
+    "#766D91",
+    "#17A08D",
+    "#E0A03A",
+    "#D8568F",
+    "#5B8DEF",
+    "#C9B3FF",
+    "#7FD1C4"
+  ],
+  "good": "#2FB59F",
+  "neutral": "#E0A03A",
+  "bad": "#EF6A7A",
+  "maximum": "#A47BF7",
+  "center": "#766D91",
+  "minimum": "#211A33",
+  "firstLevelElements": "#F4F0FB",
+  "secondLevelElements": "#BDB3D1",
+  "thirdLevelElements": "#3A3052",
+  "fourthLevelElements": "#9086A8",
+  "background": "#211A33",
+  "secondaryBackground": "#2C2343",
+  "tableAccent": "#A47BF7",
+  "hyperlink": "#C9B3FF",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F4F0FB"
+    },
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F4F0FB"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F4F0FB"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#BDB3D1"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#211A33"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#3A3052"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "fontSize": 14,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "foreground": {
+              "solid": {
+                "color": "#BDB3D1"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#211A33"
+              }
+            },
+            "border": {
+              "solid": {
+                "color": "#3A3052"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#BDB3D1"
+              }
+            },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI",
+            "showAxisTitle": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#BDB3D1"
+              }
+            },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI",
+            "showAxisTitle": false,
+            "gridlineColor": {
+              "solid": {
+                "color": "#3A3052"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#BDB3D1"
+              }
+            },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI"
+          }
+        ],
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#1B1529"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#3A3052"
+              }
+            }
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Applied",
+            "backgroundColor": {
+              "solid": {
+                "color": "#2C2343"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#3A3052"
+              }
+            }
+          },
+          {
+            "$id": "Available",
+            "backgroundColor": {
+              "solid": {
+                "color": "#211A33"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#3A3052"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#15101F"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#15101F"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "fontSize": 28,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "lineChartType": "linear",
+            "strokeWidth": 3,
+            "showMarker": true,
+            "markerSize": 8
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Segoe UI",
+            "labelDisplayUnits": 1000,
+            "labelPrecision": 1,
+            "labelPosition": "Above"
+          }
+        ],
+        "categoryAxis": [
+          {
+            "show": true,
+            "labelColor": {
+              "solid": {
+                "color": "#BDB3D1"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Segoe UI",
+            "showAxisTitle": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": false,
+            "start": 0,
+            "gridlineShow": true,
+            "gridlineColor": {
+              "solid": {
+                "color": "#3A3052"
+              }
+            },
+            "showAxisTitle": false
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [
+          {
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#3A3052"
+              }
+            },
+            "gridVertical": false,
+            "rowPadding": 5
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#C9B3FF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#211A33"
+              }
+            },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold",
+            "columnAdjustment": "growToFit"
+          }
+        ],
+        "values": [
+          {
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#211A33"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#211A33"
+              }
+            },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI",
+            "wordWrap": true
+          }
+        ],
+        "total": [
+          {
+            "totals": false
+          }
+        ],
+        "actionButtonSection": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "outline": [
+          {
+            "$id": "default",
+            "show": false
+          }
+        ],
+        "label": [
+          {
+            "$id": "default",
+            "show": true,
+            "position": "aboveValue",
+            "fontColor": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "fontSize": 14,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "value": [
+          {
+            "$id": "default",
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "fontSize": 28,
+            "fontFamily": "Segoe UI Semibold",
+            "labelDisplayUnits": 1
+          }
+        ]
+      }
+    },
+    "clusteredBarChart": {
+      "*": {
+        "labels": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#F4F0FB"
+              }
+            },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI",
+            "labelDisplayUnits": 1000,
+            "labelPrecision": 1,
+            "labelPosition": "OutsideEnd"
+          }
+        ],
+        "categoryAxis": [
+          {
+            "show": true,
+            "labelColor": {
+              "solid": {
+                "color": "#BDB3D1"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Segoe UI",
+            "showAxisTitle": false,
+            "innerPadding": 25
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": false,
+            "gridlineShow": false,
+            "showAxisTitle": false
+          }
+        ],
+        "legend": [
+          {
+            "show": true,
+            "position": "Top",
+            "labelColor": {
+              "solid": {
+                "color": "#BDB3D1"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    }
+  }
+}
