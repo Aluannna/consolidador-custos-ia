@@ -65,11 +65,11 @@ def pedir_resumo(fatos):
     prompt = f"""Escreva um resumo de gastos para o gestor de uma pequena fábrica.
 
 Regras:
-1. No máximo 5 frases curtas, em português simples, sem títulos nem listas.
+1. No máximo 3 frases curtas, em português simples, sem títulos nem listas.
 2. Use somente os fatos abaixo. Copie os números exatamente como estão.
 3. Não calcule, não arredonde e não conte nada.
 4. Não invente causas nem recomendações.
-5. Comece pelo total. Depois, cite as maiores mudanças e os gastos fora do padrão.
+5. Comece pelo total. Depois, cite só as duas maiores mudanças em R$ e os gastos fora do padrão.
 
 Fatos:
 {fatos}"""
